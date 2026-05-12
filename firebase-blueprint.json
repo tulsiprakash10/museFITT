@@ -1,0 +1,30 @@
+{
+  "entities": {
+    "outfit": {
+      "title": "Outfit",
+      "description": "Details about a digitized garment in the user's wardrobe",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "image": { "type": "string" },
+        "category": { "type": "string" },
+        "color": { "type": "string" },
+        "brand": { "type": "string" },
+        "material": { "type": "string" },
+        "origin": { "type": "string" },
+        "careInstructions": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "image", "category"]
+    }
+  },
+  "firestore": {
+    "/outfits/{outfitId}": {
+      "schema": "outfit",
+      "description": "User wardrobe items"
+    }
+  }
+}
